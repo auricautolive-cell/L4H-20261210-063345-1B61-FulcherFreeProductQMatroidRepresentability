@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Because dimensions are unrestricted naturals, the target includes zero-dimensional factors and all finite-field sizes allowed by the source convention.",
+      "clause": "source-open-question",
+      "conclusion": "The existential rank function is required to be a q-matroid and representable, which is exactly the affirmative meaning of representability of the free product.",
+      "definitions": "The quantified proposition uses the same notion of q-matroid for both inputs and for the rank on the free product, with independence expressed by rank equaling subspace dimension.",
+      "dependencies": "This clause is supported by paper.txt lines 43–44 and the target definition beginning at wishpool_target_prop, with no later theorem presented as a general solution.",
+      "hypotheses": "Field and Fintype encode a finite field, while m and n range over all natural coordinate dimensions and both factor rank functions satisfy the stated axioms.",
+      "nonvacuity": "For each finite field and each input dimension, the rank-zero q-matroid satisfies the hypotheses using a zero matrix over the base field.",
+      "quantifiers": "The paper states an unresolved general question, and the Lean target quantifies universally over every finite field and every ordered pair before the existential conclusion.",
+      "scope_and_credit": "Fulcher records the question in §1. The source sentence gives no evidence of first-proposer priority, which the registration leaves unspecified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subspace bound at the zero subspace forces its rank to vanish. The whole space is included, even when its dimension is zero.",
+      "clause": "q-matroid-rank-and-domain",
+      "conclusion": "The three conjuncts give the upper bound by dimension, monotonicity under inclusion and submodularity in the same direction as the frozen assumptions.",
+      "definitions": "The Lean order is inclusion, sup is the subspace sum, inf is the intersection, and finrank over F is the ordinary dimension.",
+      "dependencies": "The frozen README spells out the standard rank axioms used by the paper. Notation 2.1 specifies the rank and dimension test for independence.",
+      "hypotheses": "Both factors use a common finite field with arbitrary ambient dimensions. The source finite-field convention and the binary-operation convention justify this domain.",
+      "nonvacuity": "Both zero rank and ordinary dimension satisfy the three axioms. Their matrix representations are a zero matrix and an identity matrix, respectively.",
+      "quantifiers": "Rank is a natural-number assignment on the whole subspace lattice. The bound covers every subspace and the monotonicity and submodularity clauses cover every ordered pair.",
+      "scope_and_credit": "These are ambient definitions used throughout Fulcher’s paper. They apply to both factors and to the candidate free-product rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero rows are permitted, and for a zero-dimensional subspace the basis matrix has zero columns after transposition and yields rank zero.",
+      "clause": "finite-extension-representability",
+      "conclusion": "The equality specifies that every subspace rank is realized over the same extension by the same matrix. Each factor and the product has a separate existential representation.",
+      "definitions": "The columns passed to the matrix product are the transposed basis rows from the README, embedded by algebraMap from F to K. Matrix rank is computed over K.",
+      "dependencies": "The paper uses q-matroid representability in the open question. The README makes the matrix definition explicit and the target implements it with Module.finBasis, algebraMap and Matrix.rank.",
+      "hypotheses": "FiniteDimensional F K specifies a finite extension and the row count ranges over natural numbers. A different base-field basis of the same subspace changes the product by an invertible matrix over K.",
+      "nonvacuity": "Choosing K equal to F and taking an identity matrix yields the ordinary dimension rank, which gives a direct witness on each coordinate space.",
+      "quantifiers": "A single extension, row count and matrix are chosen for each rank function before quantifying over all its subspaces.",
+      "scope_and_credit": "This is the standard rank-metric matrix notion used for the general representability question. The source records separate subclass results in §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the first factor zero, the test reduces to independence in the second. With the second factor zero, the test reduces to independence in the first. Both differences are nonnegative by the input rank axioms.",
+      "clause": "free-product-definition",
+      "conclusion": "The target imposes rank equal to dimension if and only if the two source conditions hold. Notation 2.1 identifies this equality with independence.",
+      "definitions": "The source projection and intersection notation is implemented by splitCoordinates, π₂.ker intersection, map π₁, and map π₂ in IsFreeProductIndependent.",
+      "dependencies": "The exact source substring is Definition 2.8 in paper.txt lines 157–160, and the corresponding frozen Lean declaration is IsFreeProductIndependent.",
+      "hypotheses": "The first conjunct is factor-one independence, and the second compares the factor-two rank deficit with the remaining rank capacity of factor one.",
+      "nonvacuity": "The zero subspace satisfies both conditions by the rank bounds. The equivalence also applies to all mixed subspaces via the second projection and its kernel.",
+      "quantifiers": "The source ranges over each subspace X of E₁ ⊕ E₂, and the target concludes the equivalence for every coordinate submodule X.",
+      "scope_and_credit": "The definition is attributed in the paper to Alfarano, Byrne, and Fulcher, while the open representability question is recorded in Fulcher’s article.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2119a9aadd588e6a8b4df5df3f575e813597b5851739ba4996b1b5d4c57b4fe6",
+  "repository": "lean4human/L4H-20261210-063345-1B61-FulcherFreeProductQMatroidRepresentability",
+  "reviewer_operation": "site-review-UjVR95cNwYzpS_aHqd1H4GfYVqz7Hy43NMlRjpAyaIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target are anchored clause by clause. The paper states the question in §1 at lines 43–44, defines independence and its determination of rank at lines 93–94 and 116–119, fixes the ambient domain at lines 120–130 and 149–151, and specifies the entire free-product independence test at lines 157–160. The frozen assumptions spell out the rank axioms and finite-extension matrix convention used for the factor and product representations. The target preserves the order of the factors, every subspace of the sum, and both directions of the independence test, so the existential rank has the unique independence data of Definition 2.8.",
+  "source_digest": "bafd0c1cddd1c266b374e513438e4d2a26996fb2a48f16cda02211a1774e1f99",
+  "target_id": "proposition"
+}
