@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063345-1B61-FulcherFreeProductQMatroidRepresentability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite field $F=\\mathbb{F}_q$ and every ordered pair of representable $q$-matroids $M_i=(E_i,\\rho_i)$ over $F$, is the free product $M_1\\mathbin{\\square}M_2$ representable?\n\nIn Definition 2.8, for each subspace $X\\le E_1\\oplus E_2$, write $X_1=\\pi_1(X\\cap(E_1\\oplus 0))$ and $X_2=\\pi_2(X)$, where $\\pi_i$ is the projection onto $E_i$. The independent subspaces of $M_1\\mathbin{\\square}M_2$ are exactly the subspaces $X$ satisfying both\n$$\n\\rho_1(X_1)=\\dim_F X_1\n\\qquad\\text{and}\\qquad\n\\dim_F X_2-\\rho_2(X_2)\\le \\rho_1(E_1)-\\rho_1(X_1).\n$$\nThese independent subspaces determine the rank function of the free product.",
+          "title": "Are free products of representable q-matroids representable?",
+          "value": "An affirmative answer would ensure that arbitrary representable $q$-matroids over a common finite field can be combined by the free product while retaining a matrix representation."
+        },
+        "zh": {
+          "statement": "对任意有限域 $F=\\mathbb{F}_q$，以及定义在 $F$ 上的任意一对有序的可表示 $q$-拟阵 $M_i=(E_i,\\rho_i)$，自由积 $M_1\\mathbin{\\square}M_2$ 是否可表示？\n\n按定义 2.8，对每个子空间 $X\\le E_1\\oplus E_2$，记 $X_1=\\pi_1(X\\cap(E_1\\oplus 0))$，$X_2=\\pi_2(X)$，其中 $\\pi_i$ 为到 $E_i$ 的投影。自由积 $M_1\\mathbin{\\square}M_2$ 的独立子空间恰为同时满足下列两个条件的子空间 $X$。\n$$\n\\rho_1(X_1)=\\dim_F X_1\n\\qquad\\text{且}\\qquad\n\\dim_F X_2-\\rho_2(X_2)\\le \\rho_1(E_1)-\\rho_1(X_1).\n$$\n这些独立子空间确定自由积的秩函数。",
+          "title": "可表示 q-拟阵的自由积是否可表示？",
+          "value": "若答案为是，在同一有限域上取任意两个可表示 $q$-拟阵做自由积，所得拟阵仍有矩阵表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Fulcher"
+        ],
+        "locator": "§1, p. 1 (printed and PDF), in the paragraph on representability under direct sums and free products. The common base field convention and Definition 2.8 are in §2, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Andrew Fulcher records the question in §1. Definition 2.8 cites Alfarano, Byrne and Fulcher for the free product. Fulcher proves closure of transversal $q$-matroids under free products in Theorem 4.4 and gives a representability result for uniform factors in Corollary 4.9.",
+        "revision": "ea33ccc18de5ae4ac79386211811515beef3b262",
+        "sha256": "bafd0c1cddd1c266b374e513438e4d2a26996fb2a48f16cda02211a1774e1f99"
+      },
+      "state": "preparing",
+      "target_digest": "9c3df8e3d49369200093aacfb85be06c82854b2c3d3606358fed3bb23d5dc80d"
+    }
+  }
 }
