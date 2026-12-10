@@ -24,6 +24,30 @@
           "value": "若答案为是，在同一有限域上取任意两个可表示 $q$-拟阵做自由积，所得拟阵仍有矩阵表示。"
         }
       },
+      "review": {
+        "boundary_cases": "Both coordinate dimensions can be zero. If the first factor has dimension zero, the condition becomes independence in the second. If the second has dimension zero, the condition becomes independence in the first.",
+        "correspondence": {
+          "conclusion": "The target existentially supplies a rank function that is a q-matroid, representable, and has exactly the source free-product independent subspaces.",
+          "correspondence": "The kernel of the second projection is the first coordinate block. The rank bound and monotonicity guarantee that both differences in Definition 2.8 are nonnegative, so natural-number subtraction preserves the inequality.",
+          "definitions": "Definition 2.8 uses π₁(X ∩ (E₁ ⊕ 0)) and π₂(X), with independence given by the factor independence and the rank-deficit inequality.",
+          "hypotheses": "The target quantifies over a finite field, arbitrary finite coordinate dimensions, two q-matroid rank functions, their axioms, and separate finite-dimensional matrix representations.",
+          "reviewer": "site-review-UjVR95cNwYzpS_aHqd1H4GfYVqz7Hy43NMlRjpAyaIY",
+          "scope": "The target tests closure under the ordered binary free product for all representable factors over a common finite field, with no restriction to transversal, uniform or coordinate q-matroids.",
+          "source_statement": "The source asks whether the free product of representable q-matroids is representable, in the finite-dimensional finite-field setting fixed in Section 2."
+        },
+        "dependencies": "The source notes that independent spaces determine a q-matroid uniquely. The target requires the output rank axioms and matches independence in both directions for every subspace.",
+        "domains": "Finite fields are represented by Field plus Fintype, and finite-dimensional ambient spaces are represented by Fin m and Fin n coordinate spaces.",
+        "evidence": {
+          "audit_sha256": "647e1a5bfa18591e12c997da1cde44505bbf46ad02eb7d38fc6b298f693bf4e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2119a9aadd588e6a8b4df5df3f575e813597b5851739ba4996b1b5d4c57b4fe6"
+        },
+        "nonvacuity": "The rank-zero q-matroid on each coordinate space satisfies the axioms and has a representation by the zero matrix over the base field, so the paired input hypotheses have witnesses.",
+        "preparer": "site-publication-ea33ccc18de5ae4ac79386211811515beef3b262",
+        "reviewer": "site-review-UjVR95cNwYzpS_aHqd1H4GfYVqz7Hy43NMlRjpAyaIY",
+        "source_sha256": "bafd0c1cddd1c266b374e513438e4d2a26996fb2a48f16cda02211a1774e1f99",
+        "target_digest": "9c3df8e3d49369200093aacfb85be06c82854b2c3d3606358fed3bb23d5dc80d"
+      },
       "source": {
         "authors": [
           "Andrew Fulcher"
@@ -34,7 +58,7 @@
         "revision": "ea33ccc18de5ae4ac79386211811515beef3b262",
         "sha256": "bafd0c1cddd1c266b374e513438e4d2a26996fb2a48f16cda02211a1774e1f99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c3df8e3d49369200093aacfb85be06c82854b2c3d3606358fed3bb23d5dc80d"
     }
   }
